@@ -183,6 +183,47 @@ pre { margin: 12px 0 0; padding: 12px 14px; background: var(--raised); border-ra
 .video video { display: block; width: 100%; height: auto; border-radius: var(--radius-lg); border: 1px solid var(--shot-edge); background: #111417; box-shadow: 0 12px 40px rgba(20, 30, 40, .14); }
 @media (prefers-color-scheme: dark) { .video video { box-shadow: 0 12px 40px rgba(0, 0, 0, .5); } }
 .vid { position: relative; }
+/* our own controls, the same in every browser; there is no sound, so no volume */
+.bar {
+  position: absolute; left: 1px; right: 1px; bottom: 1px; display: flex; align-items: center; gap: 6px;
+  padding: 28px 10px 8px; border-radius: 0 0 var(--radius-lg) var(--radius-lg); color: #fff;
+  background: linear-gradient(to top, rgba(10, 12, 14, .85), rgba(10, 12, 14, 0)); transition: opacity .2s;
+}
+.vid.idle .bar:not(:focus-within) { opacity: 0; }
+.vid.idle { cursor: none; }
+.bar .ic {
+  flex: none; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: var(--radius-sm);
+  background: none; color: inherit; cursor: pointer;
+}
+.bar .ic:hover { background: rgba(255, 255, 255, .14); }
+.bar .ic svg { width: 22px; height: 22px; fill: currentColor; }
+.bar .ic:focus-visible, .rates button:focus-visible, #seek:focus-visible { outline: 2px solid #8cc4ff; outline-offset: 1px; }
+#pp .i-play { display: none; }
+#pp.paused .i-play { display: inline; }
+#pp.paused .i-pause { display: none; }
+#seek { flex: 1; min-width: 60px; height: 24px; margin: 0 6px; accent-color: #4fbf7a; cursor: pointer; background: none; }
+.time { flex: none; font: 500 13px/1 var(--font); font-variant-numeric: tabular-nums; margin-right: 4px; }
+.rate { position: relative; flex: none; }
+#cog { width: auto; min-width: 40px; padding: 0 8px; gap: 4px; grid-auto-flow: column; }
+.rate-now { font: 600 12px/1 var(--font); }
+.rate-now:empty { display: none; }
+#cog[aria-expanded="true"] svg { transform: rotate(30deg); }
+#cog svg { transition: transform .2s; }
+.rates {
+  position: absolute; right: 0; bottom: calc(100% + 8px); min-width: 140px; padding: 6px; display: grid; gap: 2px;
+  background: rgba(20, 23, 27, .96); border: 1px solid rgba(255, 255, 255, .14); border-radius: var(--radius); box-shadow: 0 8px 24px rgba(0, 0, 0, .4);
+}
+.rates button {
+  font: 500 14px/1 var(--font); text-align: left; color: #e4e6e9; background: none; border: 0; border-radius: var(--radius-sm);
+  padding: 10px 12px 10px 30px; cursor: pointer; position: relative;
+}
+.rates button:hover { background: rgba(255, 255, 255, .1); }
+.rates button[aria-pressed="true"]::before { content: "✓"; position: absolute; left: 11px; color: #4fbf7a; }
+.vid:fullscreen { display: grid; place-items: center; background: #000; }
+.vid:fullscreen video { border: 0; border-radius: 0; box-shadow: none; max-height: 100vh; }
+.vid:fullscreen .bar { border-radius: 0; left: 0; right: 0; bottom: 0; }
+@media (max-width: 560px) { .time { display: none; } .bar { gap: 2px; padding: 20px 4px 4px; } }
+@media (prefers-reduced-motion: reduce) { .bar, #cog svg { transition: none; } }
 .play {
   position: absolute; left: 50%; top: 50%; width: 84px; height: 84px; margin: -42px 0 0 -42px; padding: 0;
   display: grid; place-items: center; border-radius: 50%; cursor: pointer;
