@@ -237,25 +237,12 @@ details.cite[open] summary::before { transform: rotate(90deg); }
 #privacy p, #privacy li, #about p { color: var(--body); }
 #privacy .plain { max-width: 720px; }
 #privacy p:first-of-type { color: var(--text); font-size: 18px; }
-sup { line-height: 0; }
-.about-grid { display: grid; column-gap: 48px; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  grid-template-areas: "story abstract" "thanks abstract"; grid-template-rows: auto 1fr; align-items: start; }
-.story { grid-area: story; }
-.thanks { grid-area: thanks; margin-top: 48px; }
-.about-grid .abstract { grid-area: abstract; margin-top: 0; }
+.about-grid { display: grid; column-gap: 64px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
 .story p, .thanks p { max-width: none; }
 #about .story p + p, #about .thanks p + p { margin-top: 12px; }
 #about h2 + p { margin-top: 16px; }
-@media (max-width: 960px) {
-  .about-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "story" "abstract" "thanks"; grid-template-rows: auto; }
-  .about-grid .abstract { margin-top: 20px; }
-}
-.abstract { margin-top: 20px; padding: 20px 24px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--panel); }
-.abstract h3 { font-size: 17px; line-height: 1.35; }
-#about .abstract p { max-width: none; font-size: 15px; line-height: 1.65; }
-#about .abstract .byline { margin-top: 6px; font-size: 13px; color: var(--muted); }
-#about .abstract .byline + p { margin-top: 14px; }
-@media (max-width: 720px) { .abstract { padding: 16px 18px; } }
+#about i { white-space: nowrap; }      /* gene names such as hlh-16 never split at the hyphen */
+@media (max-width: 960px) { .about-grid { grid-template-columns: minmax(0, 1fr); } .thanks { margin-top: 48px; } }
 
 .foot { padding: 40px 0 48px; font-size: 14px; color: var(--muted); background: var(--panel); border-top: 1px solid var(--line); }
 .band + .foot { border-top: 0; }
