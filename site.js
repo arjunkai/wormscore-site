@@ -44,7 +44,24 @@
     });
   });
 
-  // 2. Latest version from GitHub (60 requests an hour per visitor without a token; kept for the visit).
+  // 1d. One big play button on the recording in every browser (Chrome, Edge, Firefox and Safari draw
+  // their own, or none). The video has no controls until it is played: building the browser's controls
+  // at load and taking them away again cost Chrome a few hundred ms on a slow phone. Without this
+  // script the button is hidden and a link to the MP4 shows instead.
+  var video = document.getElementById("demo"), play = document.getElementById("play");
+  if (video && play) {
+    var start = function () {
+      play.hidden = true;
+      video.controls = true;
+      var p = video.play();
+      if (p && p.catch) p.catch(function () { /* the browser's controls are showing now */ });
+    };
+    play.addEventListener("click", start);
+    video.addEventListener("click", function () { if (!video.controls) start(); });
+    video.addEventListener("play", function () { play.hidden = true; video.controls = true; });
+  }
+
+  // 2. Latest version from GitHub (GitHub allows 60 requests an hour per visitor without a token).
   function show(rel) {
     var v = String(rel.tag_name || "").replace(/^v/, "");
     if (!/^\d+(\.\d+)*$/.test(v)) return;
@@ -54,9 +71,11 @@
       document.getElementById("notes").href = rel.html_url;
     }
   }
-  var KEY = "wormscore-latest";
+  // Kept for an hour, so going back and forth between pages or tabs does not ask GitHub each time.
+  var KEY = "wormscore-latest", HOUR = 3600 * 1000;
   var cached = null;
-  try { cached = JSON.parse(sessionStorage.getItem(KEY) || "null"); } catch (e) { /* no storage */ }
+  try { cached = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { /* no storage */ }
+  if (cached && !(Date.now() - (cached.at || 0) < HOUR)) cached = null;
   if (cached) {
     show(cached);
   } else if (window.fetch) {
@@ -64,9 +83,9 @@
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (rel) {
         if (!rel) return;
-        var keep = { tag_name: rel.tag_name, html_url: rel.html_url };
+        var keep = { tag_name: rel.tag_name, html_url: rel.html_url, at: Date.now() };
         show(keep);
-        try { sessionStorage.setItem(KEY, JSON.stringify(keep)); } catch (e) { /* fine */ }
+        try { localStorage.setItem(KEY, JSON.stringify(keep)); } catch (e) { /* fine */ }
       })
       .catch(function () { /* keep "Latest version" */ });
   }

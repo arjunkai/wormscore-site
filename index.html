@@ -22,6 +22,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The wormscore scoring page">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://api.github.com" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script src="site.js" defer></script>
 <script type="application/ld+json">
@@ -49,9 +50,10 @@
     <a class="brand" href="./" aria-label="wormscore home"><img src="img/icon.svg" alt="" width="28" height="28"><span>wormscore</span></a>
     <nav class="top-nav" aria-label="Site">
       <a href="#how">How it works</a>
+      <a href="#features">Features</a>
       <a href="#install">Install</a>
-      <a href="#output">Results</a>
       <a href="#cite">Cite</a>
+      <a href="#about">About</a>
       <a href="https://github.com/arjunkai/wormscore" target="_blank" rel="noopener">GitHub</a>
     </nav>
   </div>
@@ -68,6 +70,10 @@
 
     <p class="phone" id="phone" hidden>wormscore is a desktop app for Windows and Mac. Open this page on your computer to download it.
       <button type="button" class="copy" id="share" hidden>Send the link to yourself</button></p>
+    <script>/* shown before the page is drawn, so the download buttons do not jump down on a phone */
+      (function () { try { var u = navigator.userAgent || "";
+        if (/iphone|ipad|android/i.test(u) || (/mac/i.test(navigator.platform || "") && navigator.maxTouchPoints > 1))
+          document.getElementById("phone").hidden = false; } catch (e) {} })();</script>
 
     <div class="dl" role="group" aria-label="Download">
       <a class="dl-btn" id="dl-win" href="https://github.com/arjunkai/wormscore/releases/latest/download/wormscore-windows.zip">
@@ -95,7 +101,7 @@
 
     <figure class="shot">
       <picture>
-        <source type="image/webp" srcset="img/scoring-1020.webp 1020w, img/scoring-2040.webp 2040w" sizes="(min-width: 1112px) 1080px, calc(100vw - 32px)">
+        <source type="image/webp" srcset="img/scoring-640.webp 640w, img/scoring-1020.webp 1020w, img/scoring-2040.webp 2040w" sizes="(min-width: 1112px) 1080px, calc(100vw - 32px)">
         <img src="img/scoring.png" fetchpriority="high" width="2040" height="1140" alt="The scoring page: a coded image of a worm head with brightfield on, the list of codes on the left and the questions for each cell on the right">
       </picture>
       <figcaption>The scoring page, with a real worm from the demo: an L2 head with the BAG neurons marked
@@ -115,10 +121,17 @@
         <li><h3>Unblind</h3><p>Reveals the genotypes and writes the results, the tests and a draft Methods paragraph.</p></li>
       </ol>
       <figure class="shot video">
-        <video controls muted playsinline preload="none" poster="img/demo-poster.webp?v=1.26.30" width="1920" height="1080"
-          aria-label="Screen recording: a project from Scan data to Unblind">
-          <source src="img/demo.mp4?v=1.26.30" type="video/mp4">
-        </video>
+        <div class="vid">
+          <video id="demo" muted playsinline preload="none" poster="img/demo-poster.webp?v=1.26.30-2" width="1920" height="1080"
+            aria-label="Screen recording: a project from Scan data to Unblind">
+            <source src="img/demo.mp4?v=1.26.30-2" type="video/mp4">
+          </video>
+          <button type="button" class="play" id="play" aria-label="Play the screen recording">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.2 18.6 12 9 17.8z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+        <noscript><style>.play { display: none; }</style>
+          <figcaption><a href="img/demo.mp4?v=1.26.30-2">Watch the screen recording (MP4, 4&nbsp;MB)</a></figcaption></noscript>
       </figure>
       <p class="formats">Reads microscope files as they are: Leica <code>.lif</code>, Zeiss <code>.czi</code>,
         Nikon <code>.nd2</code>, Olympus <code>.oib</code>, <code>.oif</code> and <code>.oir</code>, OME-TIFF and
@@ -126,8 +139,8 @@
     </div>
   </section>
 
-  <section class="wrap sect" id="why" aria-labelledby="why-h">
-    <h2 id="why-h">What you get</h2>
+  <section class="wrap sect" id="features" aria-labelledby="features-h">
+    <h2 id="features-h">Features</h2>
     <p class="intro why">Calls made while knowing the genotype lean toward the expected result. In matched experiments, the ones
       scored without blinding reported effects about 27% larger
       (<a href="https://doi.org/10.1371/journal.pbio.1002190" target="_blank" rel="noopener">Holman et al. 2015</a>), and
@@ -172,12 +185,12 @@
   </section>
 
   <section class="wrap sect" id="compare" aria-labelledby="compare-h">
-    <h2 id="compare-h">Compared with doing it by hand</h2>
-    <p class="intro">The usual way: a labmate renames the files and keeps the key in a spreadsheet, you score in Fiji, and the
-      rest is done by hand.</p>
+    <h2 id="compare-h">How it compares</h2>
+    <p class="intro">Against the usual lab setup: a labmate renames the files and keeps the key in a spreadsheet, you score in
+      Fiji, and the rest is done by hand.</p>
     <div class="table-wrap">
       <table class="cmp">
-        <thead><tr><th scope="col"></th><th scope="col">Fiji, a spreadsheet and a labmate</th><th scope="col">wormscore</th></tr></thead>
+        <thead><tr><th scope="col"></th><th scope="col">Usual setup: Fiji, a spreadsheet and a labmate</th><th scope="col">wormscore</th></tr></thead>
         <tbody>
           <tr><th scope="row">Hiding the genotype</th><td>Renamed copies; the original name can stay in the file's metadata</td><td>Coded images with nothing of the original; the key is sealed until Unblind</td></tr>
           <tr><th scope="row">Calls per neuron</th><td>Typed into a spreadsheet</td><td>A form for each image, with your criteria</td></tr>
@@ -283,16 +296,57 @@ wormscore-launcher</code></pre>
     </div>
   </section>
 
-  <section class="sect" id="thanks" aria-labelledby="thanks-h">
-    <div class="wrap narrow">
-      <h2 id="thanks-h">Where it comes from</h2>
-      <p>wormscore was built for a research project in Dr. Martin Hudson's lab in the Department of Molecular and
-        Cellular Biology at Kennesaw State University. The project asked whether <i>ngn-1</i> and <i>hlh-16</i>
-        work redundantly to specify the BAG sensory neuron in <i>C. elegans</i>. Scoring it blind, with images from
-        three microscopes, is what shaped the app.</p>
-      <p>Thank you to Dr. Hudson, who proposed the project and provided the strains and the lab's 2022 images.</p>
+  <section class="sect" id="about" aria-labelledby="about-h thanks-h">
+    <div class="wrap">
+      <div class="about-grid">
+      <div class="story">
+      <h2 id="about-h">Why I built it</h2>
+      <p>I built wormscore for my own research project in Dr. Martin Hudson's lab in the Department of Molecular and
+        Cellular Biology at Kennesaw State University. I wanted to know whether two genes, <i>ngn-1</i> and
+        <i>hlh-16</i>, work together to make the BAG sensory neuron in <i>C.&nbsp;elegans</i>. Answering that meant
+        looking at 183 worms, imaged on three microscopes, and calling each BAG neuron normal, dim or missing without
+        knowing which genotype I was looking at.</p>
+      <p>By hand, that meant renamed files, a key in a spreadsheet, and trusting myself not to peek or to set the
+        brightness differently from one image to the next. I wanted a tool that kept the key away from me, showed every
+        image the same way and wrote down every step. So I wrote one, then made it general enough for other labs.</p>
+      <p>I am now working on publishing the BAG results.</p>
+      </div>
+      <div class="thanks">
+      <h2 id="thanks-h">Acknowledgments</h2>
+      <p>Thank you to Dr. Martin Hudson, my mentor. I worked in his lab for a year and a half, and he taught me many
+        things about research. He proposed the BAG project and provided the
+        strains and the lab's 2022 images.</p>
+      <p>The demo worms are from Sun and Hobert 2021
+        (<a href="https://doi.org/10.5281/zenodo.5602160" target="_blank" rel="noopener">Zenodo&nbsp;5602160</a>, CC&nbsp;BY&nbsp;4.0).</p>
+      </div>
+      <article class="abstract" aria-labelledby="paper-h">
+        <h3 id="paper-h">Do <i>ngn-1</i> and <i>hlh-16</i> function redundantly to specify BAG sensory neuron fate in <i>Caenorhabditis elegans</i>?</h3>
+        <p class="byline">Abstract · Arjun Bansal · 2026 · in preparation</p>
+        <p>This project aimed to determine if <i>ngn-1</i> and <i>hlh-16</i>, two bHLH transcription factors, are
+          redundant in fate specification of the BAG sensory neuron in <i>Caenorhabditis elegans</i>. These two genes were
+          previously found to be redundant in specification of the AIY interneuron. However, no transcription factor was
+          previously found to activate <i>ets-5</i>, the terminal selector for BAG fate. The <i>hlh-16</i> single mutant
+          and the <i>ngn-1; hlh-16</i> double mutant were generated and imaged by confocal microscopy and compared to
+          previously collected <i>ngn-1</i> single-mutant and control images, all carrying the <i>gcy-33</i>::GFP reporter.
+          A total of 183 animals were blindly scored for presence of a normal, dim, or absent BAG neuron, and the
+          frequency of specification errors was compared to that expected under a pre-registered null model. In the
+          double mutant <i>ngn-1; hlh-16</i>, 47.5% of animals lacked expression of the BAG reporter compared to 4.0%
+          expected if these genes function independently (binomial p&nbsp;=&nbsp;1.8&nbsp;×&nbsp;10<sup>−24</sup>).
+          Neither the single <i>ngn-1</i> nor <i>hlh-16</i> mutants showed a significant difference relative to the
+          control. This outcome was consistent across multiple sensitivity analyses and was not dependent on the
+          particular null model used. Process placement within the double mutant could not be assessed because dendrites
+          and axons of dim BAG neurons could not be tracked, leaving this question unresolved. This project also
+          identified <i>ngn-1</i> and <i>hlh-16</i> as the first candidate regulators of <i>ets-5</i> and showed that bHLH
+          redundancy in neuronal specification within <i>C.&nbsp;elegans</i> can also occur in a sensory neuron, in
+          addition to the interneuron previously studied. The human ortholog of <i>ngn-1</i>, Neurogenin&nbsp;1, is
+          associated with several neurodevelopmental diseases, and OLIG proteins (the human ortholog of <i>hlh-16</i>)
+          play a similarly important role in nervous system development. This simple model system could provide some
+          explanation for the variable effects associated with these mutations in human disease.</p>
+      </article>
+      </div>
     </div>
   </section>
+
 </main>
 
 <footer class="foot">
@@ -308,7 +362,7 @@ wormscore-launcher</code></pre>
       <a href="https://github.com/arjunkai/wormscore/blob/main/LICENSE" target="_blank" rel="noopener">MIT license</a>
     </nav>
     <p>Made by <a href="https://github.com/arjunkai" target="_blank" rel="noopener">Arjun Bansal</a>.</p>
-    <p>This site sets no cookies and has no tracking. Your browser asks GitHub for the latest version number, to show it on this page.</p>
+    <p>This site sets no cookies and has no tracking. Your browser asks GitHub for the latest version number, to show it on this page, and keeps it for an hour.</p>
   </div>
 </footer>
 </body>
