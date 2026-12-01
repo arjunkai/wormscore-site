@@ -122,9 +122,9 @@
       </ol>
       <figure class="shot video">
         <div class="vid">
-          <video id="demo" muted playsinline preload="none" poster="img/demo-poster.webp?v=1.26.30-3" width="1920" height="1080"
+          <video id="demo" muted playsinline preload="none" poster="img/demo-poster.webp?v=1.27.0" width="1920" height="1080"
             aria-label="Screen recording: a project from Scan data to Unblind">
-            <source src="img/demo.mp4?v=1.26.30-3" type="video/mp4">
+            <source src="img/demo.mp4?v=1.27.0" type="video/mp4">
           </video>
           <button type="button" class="play" id="play" aria-label="Play the screen recording">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.2 18.6 12 9 17.8z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
@@ -152,7 +152,7 @@
           </div>
         </div>
         <noscript><style>.play { display: none; }</style>
-          <figcaption><a href="img/demo.mp4?v=1.26.30-3">Watch the screen recording (MP4, 4.5&nbsp;MB)</a></figcaption></noscript>
+          <figcaption><a href="img/demo.mp4?v=1.27.0">Watch the screen recording (MP4, 4.7&nbsp;MB)</a></figcaption></noscript>
       </figure>
       <p class="formats">Reads microscope files as they are: Leica <code>.lif</code>, Zeiss <code>.czi</code>,
         Nikon <code>.nd2</code>, Olympus <code>.oib</code>, <code>.oif</code> and <code>.oir</code>, OME-TIFF and
@@ -185,9 +185,10 @@
         <figure class="methods">
           <figcaption>methods_text.md (part)</figcaption>
           <div class="methods-text">
-            <p><b>Blinded scoring.</b> … Images were then coded and scored blind with wormscore 1.26.28 (https://github.com/arjunkai/wormscore). Inclusion rules were set before scoring and applied without regard to genotype: 4 of 4 images were included. On 2026-11-25, <mark>[name]</mark> assigned every included image a random code; the key linking codes to files and genotypes was kept in a separate folder that the scoring software does not read. <mark>[name]</mark> scored the coded images on 2026-11-25, seeing no file names, genotypes or brightness measurements, with every image from the same microscope shown at the same fixed brightness range. Each neuron was called normal, dim or missing; dim or missing counted as affected. Codes were linked back to genotypes on 2026-11-25, after 4 images had been scored.</p>
+            <p><b>Blinded scoring.</b> … Images were then coded and scored blind with wormscore 1.27.0 (https://github.com/arjunkai/wormscore). Inclusion rules were set before scoring and applied without regard to genotype: 4 of 4 images were included. On 2026-11-30, <mark>[name]</mark> assigned every included image a random code; the key linking codes to files and genotypes was kept in a separate folder that the scoring software does not read. <mark>[name]</mark> scored the coded images on 2026-11-30, seeing no file names, genotypes or brightness measurements, with every image from the same microscope shown at the same fixed brightness range. Each neuron was called normal, dim or missing; dim or missing counted as affected. … Codes were linked back to genotypes on 2026-11-30, after 4 images had been scored.</p>
+            <p><b>Measurement.</b> … Brightness was compared only between images taken on the same microscope with the same settings. In settings group A, the brightest spot reached the detector maximum in 1 of 2 L1 larvae (flp-17::GFP) images and 2 of 2 L2 larvae (flp-17::GFP) images, so brightness differences between genotypes in that group are underestimated: the brighter genotype still measures brighter, but the size of the difference is not reliable.</p>
             <p><b>Statistics.</b> Each animal was one image and the unit of analysis. Penetrance was the share of animals with at least one affected neuron. An animal was affected if at least one neuron was called dim or missing. The share of affected animals was compared by two-sided Fisher's exact test (every pair of genotypes), only between animals imaged on the same microscope, with Bonferroni correction for 1 test.</p>
-            <p class="more">It goes on with Measurement, a table of images per genotype and microscope, the imaging settings read from each file, and a table of who knew the genotype at each stage (ARRIVE 2.0 item 5).</p>
+            <p class="more">It goes on with a table of images per genotype and microscope, the imaging settings read from each file, and a table of who knew the genotype at each stage (ARRIVE 2.0 item 5).</p>
           </div>
         </figure>
         <div class="files">
@@ -200,6 +201,8 @@
             <li><code>summary.txt</code>: all of it in plain words</li>
           </ul>
           <p>With hidden repeats or a second scorer, Unblind also reports how well the calls agree (percent agreement and Cohen's kappa).</p>
+          <p><b>Browse images</b> also makes an imaging settings report to print or save as PDF. It shows which microscope
+            settings the compared images share and lists every image with its own.</p>
         </div>
       </div>
     </div>
@@ -299,7 +302,7 @@ wormscore-launcher</code></pre>
         <span id="apa-h">APA, latest version</span>
         <button type="button" class="copy" data-copy="apa" aria-label="Copy APA citation" hidden>Copy</button>
       </div>
-      <p class="cite-apa" id="apa" tabindex="0" aria-labelledby="apa-h">Bansal, A. (2026). <i>wormscore: blind scoring and fluorescence measurement of neurons in confocal z-stacks</i> (Version <span class="cite-ver">1.26.32</span>) [Computer software]. https://doi.org/10.5281/zenodo.23520610</p>
+      <p class="cite-apa" id="apa" tabindex="0" aria-labelledby="apa-h">Bansal, A. (2026). <i>wormscore: blind scoring and fluorescence measurement of neurons in confocal z-stacks</i> (Version <span class="cite-ver">1.27.0</span>) [Computer software]. https://doi.org/10.5281/zenodo.23520610</p>
     </div>
     <details class="cite">
       <summary class="cite-head"><span id="bib-h">BibTeX</span></summary>
@@ -309,7 +312,7 @@ wormscore-launcher</code></pre>
   doi = {10.5281/zenodo.23520610},
   title = {{wormscore: blind scoring and fluorescence measurement of neurons in confocal z-stacks}},
   url = {https://github.com/arjunkai/wormscore},
-  version = {<span class="cite-ver">1.26.32</span>},
+  version = {<span class="cite-ver">1.27.0</span>},
   year = {2026}
 }</code></pre>
     </details>
