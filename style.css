@@ -84,8 +84,8 @@ img { max-width: 100%; height: auto; display: block; }
 .top-nav a:hover { color: var(--text); background: var(--raised); }
 
 /* ------------------------------------------------------------ hero */
-.hero { padding-top: 64px; padding-bottom: 72px; text-align: center; }
-.hero-icon { margin: 0 auto 20px; border-radius: 16px; }
+.hero { padding-top: 44px; padding-bottom: 72px; text-align: center; }   /* the picture starts within a laptop screen */
+.hero-icon { margin: 0 auto 16px; width: 60px; height: 60px; border-radius: 14px; }
 @media (prefers-color-scheme: dark) { .hero-icon { box-shadow: 0 0 0 1px var(--line-strong); } }
 .hero h1 { font-size: 48px; font-weight: 700; letter-spacing: -.025em; }
 .lede { margin-top: 12px; font-size: 22px; line-height: 1.4; font-family: var(--font-display); }
@@ -119,7 +119,7 @@ img { max-width: 100%; height: auto; display: block; }
 .meta a:hover { color: var(--text); }
 #ver { font-variant-numeric: tabular-nums; font-size: 13px; font-weight: 500; padding: 0 9px; border: 1px solid var(--line-strong); border-radius: 999px; }
 
-.shot { margin: 56px 0 0; }
+.shot { margin: 40px 0 0; }
 .shot img { width: 100%; border-radius: var(--radius-lg); border: 1px solid var(--shot-edge); box-shadow: 0 12px 40px rgba(20, 30, 40, .14); }
 @media (prefers-color-scheme: dark) { .shot img { box-shadow: 0 12px 40px rgba(0, 0, 0, .5); } }
 .shot figcaption { margin: 12px auto 0; max-width: 680px; font-size: 13px; color: var(--muted); }
