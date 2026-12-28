@@ -237,6 +237,8 @@ pre { margin: 12px 0 0; padding: 12px 14px; background: var(--raised); border-ra
 @media (max-width: 560px) { .play { width: 64px; height: 64px; margin: -32px 0 0 -32px; } .play svg { width: 36px; height: 36px; } }
 
 /* ------------------------------------------------------------ what unblind writes */
+.intro.then { margin-top: 48px; }
+#output .shot figcaption { margin-left: 0; }
 .out { margin-top: 32px; display: grid; gap: 24px; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; }
 .methods { margin: 0; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--bg); overflow: hidden; }
 .methods figcaption { padding: 8px 16px; border-bottom: 1px solid var(--line); font: 13px/1.6 var(--mono); color: var(--muted); }
@@ -256,6 +258,15 @@ pre { margin: 12px 0 0; padding: 12px 14px; background: var(--raised); border-ra
 .cmp tbody th { font-weight: 600; width: 22%; }
 .cmp td { color: var(--muted); width: 39%; }
 .cmp td:last-child { color: var(--text); }
+@media (max-width: 640px) {      /* on a phone: the name of the row above its two cells, so nothing hides at the side */
+  .cmp { min-width: 0; }
+  .cmp tr { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
+  .cmp thead tr { border-top: 0; }
+  .cmp thead th:first-child { display: none; }
+  .cmp th, .cmp td, .cmp tbody th { width: auto; border-top: 0; padding: 10px 14px; }
+  .cmp tbody th { grid-column: 1 / -1; padding-bottom: 0; }
+  .cmp tbody td { padding-top: 4px; }
+}
 
 /* ------------------------------------------------------------ install details */
 details summary { cursor: pointer; color: var(--accent); font-size: 15px; margin-top: 10px; width: fit-content; }
@@ -282,7 +293,7 @@ details.cite[open] summary::before { transform: rotate(90deg); }
 .story p, .thanks p { max-width: none; }
 #about .story p + p, #about .thanks p + p { margin-top: 12px; }
 #about h2 + p { margin-top: 16px; }
-#about i { white-space: nowrap; }      /* gene names such as hlh-16 never split at the hyphen */
+#about i, .shot i, .methods-text i { white-space: nowrap; }      /* gene names such as hlh-16 never split at the hyphen */
 @media (max-width: 960px) { .about-grid { grid-template-columns: minmax(0, 1fr); } .thanks { margin-top: 48px; } }
 
 .foot { padding: 40px 0 48px; font-size: 14px; color: var(--muted); background: var(--panel); border-top: 1px solid var(--line); }

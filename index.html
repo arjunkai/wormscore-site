@@ -180,9 +180,17 @@
   <section class="band" id="output" aria-labelledby="output-h">
     <div class="wrap">
       <h2 id="output-h">What Unblind writes</h2>
-      <p class="intro">From the 4-image demo in the video, so its test means nothing at this size; on a real project the same
-        text gives your numbers. The draft Methods text is built from the project's own files and log; what only you know
-        is left in [brackets] to fill in.</p>
+      <p class="intro">The results open in the app: how many animals of each genotype are affected, the test between them, every
+        call, and a draft Methods text to copy.</p>
+      <figure class="shot">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" type="image/webp" srcset="img/results-dark-640.webp 640w, img/results-dark-1080.webp 1080w, img/results-dark-2160.webp 2160w" sizes="(min-width: 1112px) 1080px, calc(100vw - 32px)">
+          <img src="img/results-light-1080.webp" srcset="img/results-light-640.webp 640w, img/results-light-1080.webp 1080w, img/results-light-2160.webp 2160w" sizes="(min-width: 1112px) 1080px, calc(100vw - 32px)" loading="lazy" width="2160" height="1303" alt="The results page after Unblind: 0 of 10 control and 9 of 10 mutant animals affected, with their 95% intervals and Fisher's exact test, a square for every neuron, and the draft Methods text">
+        </picture>
+        <figcaption>The results page, with the 20 simulated worms of the demo.</figcaption>
+      </figure>
+      <p class="intro then">Here is more of the Methods text, from the 4 images in the video. It is built from the project's own files
+        and log; what only you know is left in [brackets] to fill in.</p>
       <div class="out">
         <figure class="methods">
           <figcaption>methods_text.md (part)</figcaption>
